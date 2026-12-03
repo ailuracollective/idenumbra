@@ -200,8 +200,26 @@ jobs:
           }
 
           publish idenumbra-core
+          publish idenumbra-arg
+          publish idenumbra-bol
+          publish idenumbra-bra
+          publish idenumbra-chl
+          publish idenumbra-col
+          publish idenumbra-cri
+          publish idenumbra-cub
+          publish idenumbra-dom
+          publish idenumbra-ecu
+          publish idenumbra-gtm
+          publish idenumbra-hnd
+          publish idenumbra-mex
+          publish idenumbra-nic
+          publish idenumbra-pan
+          publish idenumbra-per
+          publish idenumbra-pry
+          publish idenumbra-slv
+          publish idenumbra-ury
+          publish idenumbra-ven
           publish idenumbra-std
-          publish idenumbra
 
       - name: Summarise the release
         env:
@@ -214,6 +232,6 @@ jobs:
             echo "## idenumbra ${TAG}"
             echo ""
             echo "- Workspace version: \`${VERSION}\`"
-            echo "- Published: \`idenumbra-core\`, \`idenumbra-std\`, and \`idenumbra\` (CLI)"
+            echo "- Published: \`idenumbra-core\`, the 19 country crates, and \`idenumbra-std\`"
             echo "- Authentication: ${auth}"
           } >> "$GITHUB_STEP_SUMMARY"
