@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-beta.3](https://github.com/ailuracollective/idenumbra/compare/v0.1.0-beta.2...v0.1.0-beta.3) (2026-12-03)
+
+
+### Features
+
+* migrate from CLI codegen to Cargo feature flags ([#106](https://github.com/ailuracollective/idenumbra/issues/106)) ([e56ce2b](https://github.com/ailuracollective/idenumbra/commit/e56ce2b8946e87f41959d58fdd9298e5e50dd41e))
+
 ## [0.1.0-beta.2](https://github.com/ailuracollective/idenumbra/compare/v0.1.0-beta.1...v0.1.0-beta.2) (2026-11-23)
 
 
