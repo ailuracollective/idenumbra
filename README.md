@@ -24,13 +24,13 @@ registration.
 |---|---|---|
 | `idenumbra-core` | `idenumbra-core` | Shared contract: `Validator` trait, `ValidationError`, country code constants, `canonical()`. `no_std`, dependency-free. |
 | `idenumbra-std` | `idenumbra-std` | Orchestrator: feature-gated registry, lazy `BTreeMap`, untyped/typed entry points. |
-| `idenumbra` | `idenumbra` | CLI: installs validators into a project via codegen. |
+| `idenumbra-<code>` | `idenumbra-<code>` | One `no_std` validator per country (published). Use directly or via `idenumbra-std` features. |
 
-## Internal resources (not published)
+## Country crates (published)
 
 | Path | Description |
 |---|---|
-| `crates/countries/<code>` | One `no_std` validator per country (`publish = false`). Used by `idenumbra-std` (feature-gated) and as the source copied by the CLI. |
+| `crates/countries/<code>` | One `no_std` validator per country, published as `idenumbra-<code>`. Used by `idenumbra-std` (feature-gated) and consumable directly. |
 
 ## Quick start
 
@@ -118,18 +118,20 @@ validators are compiled in and registered; the registry is built lazily on first
 (`OnceLock`). A disabled country is not compiled and returns
 `ValidationError::ValidatorNotAvailable`.
 
-## CLI (`idenumbra-cli`)
+## Consumption via Cargo features
 
-Install validators into a consumer project via codegen (shadcn-style):
+Enable only the countries you need on `idenumbra-std`, or depend on a single
+country crate directly:
 
-```bash
-cargo run -p idenumbra-cli -- add ECU ARG
-cargo run -p idenumbra-cli -- list
-cargo run -p idenumbra-cli -- remove ECU
-cargo run -p idenumbra-cli -- update
+```toml
+[dependencies]
+idenumbra-std = { version = "0.1.0-beta.2", features = ["arg", "mex"] }
+# or
+idenumbra-arg = "0.1.0-beta.2"
 ```
 
-Configuration is stored in `idenumbra.toml` at the project root.
+No codegen or `idenumbra.toml` is involved; Cargo resolves and compiles only the
+enabled validators.
 
 ## Validation scope
 
